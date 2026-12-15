@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turky Store</title>
+  <!-- خط القاهرة من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <!-- مكتبة الأيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- ربط ملف التنسيق الخارجي -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- الخلفية المتحركة -->
+  <div class="animated-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- الهيدر العلوي الثابت -->
+  <header class="main-header">
+    <!-- زر المنيو (3 شرط) على اليمين -->
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- اسم المحل باللون الأسود -->
+    <a href="#" class="brand-logo" onclick="filterCategory('all'); return false;">
+     Turky
+    </a>
+
+    <!-- أيقونة المفضلة (القلب) على اليسار -->
+    <button class="icon-btn fav-header-btn" id="favDrawerBtn" aria-label="المفضلة">
+      <i class="fa-regular fa-heart" id="headerHeartIcon"></i>
+      <span class="fav-badge" id="favCount">0</span>
+    </button>
+  </header>
+
+  <!-- طبقة التعتيم عند فتح القوائم الجانبية -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- القائمة الجانبية للأقسام (Drawer) -->
+  <aside class="side-drawer right-drawer" id="categoryDrawer">
+    <div class="drawer-header">
+      <h3>أقسام المتجر</h3>
+      <button class="close-btn" id="closeCategoryDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="category-list" id="categoryList">
+      <li class="active" data-cat="all">
+        <span><i class="fa-solid fa-border-all"></i> الكل</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="هودي">
+        <span><i class="fa-solid fa-shirt"></i> هودي</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="جاكيت">
+        <span><i class="fa-solid fa-vest"></i> جاكيت</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="بناطيل">
+        <span><i class="fa-solid fa-socks"></i> بناطيل</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="تريكو">
+        <span><i class="fa-solid fa-mitten"></i> تريكو</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- القائمة الجانبية للمفضلة -->
+  <aside class="side-drawer left-drawer" id="favDrawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-heart" style="color: #e63946;"></i> المفضلة</h3>
+      <button class="close-btn" id="closeFavDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="fav-items-container" id="favItemsContainer">
+      <!-- يتم تعبئتها بواسطة JavaScript -->
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+    <!-- شريط فلترة سريع -->
+    <div class="quick-pills" id="quickPills">
+      <button class="pill active" data-cat="all">الكل</button>
+      <button class="pill" data-cat="هودي">هودي</button>
+      <button class="pill" data-cat="جاكيت">جاكيت</button>
+      <button class="pill" data-cat="بناطيل">بناطيل</button>
+      <button class="pill" data-cat="تريكو">تريكو</button>
+    </div>
+
+    <div class="section-title-bar">
+      <h2 id="currentCategoryTitle">جميع المنتجات</h2>
+      <span id="itemsCounter">8 قطع</span>
+    </div>
+
+    <!-- شبكة المنتجات (2 في كل صف) -->
+    <section class="products-grid" id="productsGrid">
+      <!-- يتم توليد الكروت بواسطة JavaScript -->
+    </section>
+    <!-- قسم حقوق النشر (Footer) -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <p class="copyright-text">
+        جميع الحقوق محفوظة &copy; <span id="currentYear">2026</span> <strong>متجر تركي</strong>
+      </p>
+      <p class="dev-credit">تصميم وتطوير بواسطة <strong>Ahmed Nagi</strong></p>
+    </div>
+  </footer>
+  </main>
+
+  <!-- نافذة منبثقة لتفاصيل المنتج عند الضغط عليه -->
+  <div class="product-modal" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- زر الواتساب العائم في أسفل الشاشة -->
+  <a href="#" id="floatingWhatsappBtn" target="_blank" class="floating-whatsapp" aria-label="تواصل معنا عبر واتساب">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="wa-tooltip">تواصل معنا</span>
+  </a>
+
+  <!-- ربط ملف الجافاسكريبت الخارجي -->
+  <script src="script.js"></script>
+</body>
+</html>
