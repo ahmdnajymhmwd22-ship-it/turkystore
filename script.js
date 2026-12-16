@@ -1,6 +1,6 @@
 // ================= إعدادات رقم الواتساب =================
 // ضع رقم واتساب المحل هنا بصيغة دولية بدون علامة + (مثال لمصر: 201012345678)
-const STORE_WHATSAPP_NUMBER = "01028395902";
+const STORE_WHATSAPP_NUMBER = "201028395902";
 
 function getProductWhatsappLink(product) {
   const message = `مرحباً متجر تركي، أرغب في طلب المنتج التالي:\n- القطعة: ${product.title}\n- القسم: ${product.category}\n- السعر: ${product.price} ج.م`;
@@ -119,6 +119,19 @@ const productsData = [
     images: [
       "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
       "https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=600&q=80"
+    ]
+  },
+  {
+     id: 9,
+    title:"بنطلون ميلتون",
+    category: "بناطيل",
+    price: 650,
+    oldPrice: 800,
+    rating: "5.0",
+    description: "بنطلون جامد جدت",
+    images: [
+      "1.webp",
+      "2.webp",
     ]
   }
 ];
