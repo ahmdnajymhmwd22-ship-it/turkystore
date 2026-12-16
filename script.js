@@ -1,9 +1,11 @@
 // ================= إعدادات رقم الواتساب =================
 // ضع رقم واتساب المحل هنا بصيغة دولية بدون علامة + (مثال لمصر: 201012345678)
 const STORE_WHATSAPP_NUMBER = "201028395902";
+const selectedSizes = {};
 
 function getProductWhatsappLink(product) {
-  const message = `مرحباً متجر تركي، أرغب في طلب المنتج التالي:\n- القطعة: ${product.title}\n- القسم: ${product.category}\n- السعر: ${product.price} ج.م`;
+  const chosenSize = selectedSizes[product.id] || (Array.isArray(product.sizes) ? product.sizes[0] : (Array.isArray(product.size) ? product.size[0] : "غير محدد"));
+  const message = `مرحباً متجر تركي، أرغب في طلب المنتج التالي:\n- القطعة: ${product.title}\n- القسم: ${product.category}\n- المقاس: ${chosenSize}\n- السعر: ${product.price} ج.م`;
   return `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
@@ -20,6 +22,7 @@ const productsData = [
     price: 550,
     oldPrice: 700,
     rating: "4.9",
+    sizes: ["S", "M", "L", "XL"],
     description: "هودي شتوي خامة قطن ميلتون عالي الجودة مبطن من الداخل، قصة مريحة وعصرية تناسب الخروجات اليومية.",
     images: [
       "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
@@ -34,6 +37,7 @@ const productsData = [
     price: 950,
     oldPrice: 1200,
     rating: "4.8",
+    sizes: ["S", "M", "L", "XL"],
     description: "جاكيت بامب شتوي دافئ جداً ببطانة حرارية وسحاب أمامي متين مع جيوب جانبية بسوستة.",
     images: [
       "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80",
@@ -48,6 +52,7 @@ const productsData = [
     price: 480,
     oldPrice: 600,
     rating: "4.7",
+    sizes: ["32", "34", "36", "38"],
     description: "بنطلون كارجو عملي بخامة جبردين قطنية مرنة، مزود بـ 6 جيوب وأستك مريح عند الكاحل.",
     images: [
       "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
@@ -62,6 +67,7 @@ const productsData = [
     price: 420,
     oldPrice: 520,
     rating: "4.9",
+    sizes: ["S", "M", "L", "XL"],
     description: "بلوفر تريكو محبوك بدقة من خيوط الصوف الناعمة، خفيف الوزن ويوفر دفئاً مثالياً في الشتاء.",
     images: [
       "https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=600&q=80",
@@ -76,6 +82,7 @@ const productsData = [
     price: 510,
     oldPrice: 650,
     rating: "4.6",
+    sizes: ["S", "M", "L", "XL"],
     description: "هودي كلاسيكي بلون رمادي هادئ سهل التنسيق مع الجينز أو البناطيل الرياضية.",
     images: [
       "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80",
@@ -89,6 +96,7 @@ const productsData = [
     price: 890,
     oldPrice: 1100,
     rating: "4.8",
+    sizes: ["S", "M", "L", "XL"],
     description: "جاكيت دينيم عصري ببطانة داخلية دافئة وأزرار معدنية متينة لإطلالة كاجوال مميزة.",
     images: [
       "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=600&q=80",
@@ -102,6 +110,8 @@ const productsData = [
     price: 530,
     oldPrice: 680,
     rating: "4.8",
+    sizes: ["32", "34", "36", "38"],
+
     description: "بنطلون جينز بقصة واسعة مريحة وخامة دينيم تركي أصلية ثابتة اللون.",
     images: [
       "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80",
@@ -115,6 +125,8 @@ const productsData = [
     price: 450,
     oldPrice: 560,
     rating: "5.0",
+    sizes: ["S", "M", "L", "XL"],
+
     description: "تريكو هاف كول أنيق جداً يمكن ارتداؤه بمفرده أو أسفل البليزر والجاكيت.",
     images: [
       "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
@@ -122,16 +134,17 @@ const productsData = [
     ]
   },
   {
-     id: 9,
-    title:"بنطلون ميلتون",
+    id: 9,
+    title: "بنطلون ميلتون",
     category: "بناطيل",
     price: 650,
     oldPrice: 800,
     rating: "5.0",
+    sizes: ["S", "M", "L", "XL"],
     description: "بنطلون جامد جدت",
     images: [
       "1.webp",
-      "2.webp",
+      "2.webp"
     ]
   }
 ];
@@ -374,11 +387,23 @@ function renderFavoritesDrawer() {
 const productModal = document.getElementById('productModal');
 const modalBody = document.getElementById('modalBody');
 
+window.selectModalSize = function(productId, size, btnEl) {
+  selectedSizes[productId] = size;
+  const container = btnEl.parentElement;
+  if (container) {
+    container.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+  }
+  btnEl.classList.add('active');
+};
+
 window.openProductModal = function(productId) {
   const product = productsData.find(p => p.id === productId);
   if (!product) return;
 
   const waUrl = getProductWhatsappLink(product);
+  const sizesList = Array.isArray(product.sizes) && product.sizes.length
+    ? product.sizes
+    : (Array.isArray(product.size) && product.size.length ? product.size : ['S', 'M', 'L', 'XL']);
 
   modalBody.innerHTML = `
     <div class="modal-img-wrap">
@@ -397,6 +422,9 @@ window.openProductModal = function(productId) {
       </div>
       <h3>${product.title}</h3>
       <p>${product.description}</p>
+      <div class="sizes-container" id="modalSizes">
+        ${sizesList.map(size => `<button type="button" class="size-btn ${selectedSizes[productId] === size ? 'active' : ''}" onclick="selectModalSize(${productId}, '${size}', this)">${size}</button>`).join('')}
+      </div>
       <a href="${waUrl}" target="_blank" class="order-wa-btn">
         <i class="fa-brands fa-whatsapp" style="font-size:1.25rem;"></i> اطلب الآن عبر واتساب
       </a>
