@@ -394,6 +394,12 @@ window.selectModalSize = function(productId, size, btnEl) {
     container.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
   }
   btnEl.classList.add('active');
+
+  const product = productsData.find(p => p.id === productId);
+  const waBtn = modalBody.querySelector('.order-wa-btn');
+  if (product && waBtn) {
+    waBtn.href = getProductWhatsappLink(product);
+  }
 };
 
 window.openProductModal = function(productId) {
