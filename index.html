@@ -1,67 +1,137 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لـ نور عيني 🤍</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turky Store</title>
+  <!-- خط القاهرة من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <!-- مكتبة الأيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- ربط ملف التنسيق الخارجي -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<div id="stars"></div>
+  <!-- الخلفية المتحركة -->
+  <div class="animated-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
 
-<section id="lock">
-<div class="moon">🔒</div>
-<h1>استني يا يويو...</h1>
-<p>في حاجة معمولة ليكي انتي بس يا نور عيني،<br>بس مش هتتفتح إلا مع السنة الجديدة 🤍</p>
-<div id="countdown">بنحسب الوقت...</div>
-<p class="small">ارجعي هنا يوم 31/12 الساعة 12 بليل يا لوزة</p>
-</section>
+  <!-- الهيدر العلوي الثابت -->
+  <header class="main-header">
+    <!-- زر المنيو (3 شرط) على اليمين -->
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة">
+      <i class="fa-solid fa-bars"></i>
+    </button>
 
-<section id="s1" class="hidden">
-<div class="moon">🌙</div>
-<h1>قبل ما السنة تخلص يا يويو...</h1>
-<p>عايز أقولك حاجة معرفتش أقولها وانا زعلان أو متعصب.<br>الحاجة دي ليكي انتي بس يا نور عيني.</p>
-<button onclick="go('s2')">ابدأي يا لوزة 🤍</button>
-</section>
+    <!-- اسم المحل باللون الأسود -->
+    <a href="#" class="brand-logo" onclick="filterCategory('all'); return false;">
+     Turky
+    </a>
 
-<section id="s2" class="hidden">
-<h2>السنة دي علمتني...</h2>
-<div class="card">علمتني إن خوفي أخسرك بيخليني أزعل بسرعة، وأنا مش عايز خوفي يوجعك.</div>
-<div class="card">وعلمتني إنك لما بتتعبي، أنا مبعرفش أبقى عادي، بفضل قلقان لحد ما تطمنيني.</div>
-<div class="card">وعلمتني إن أحلى حاجة حصلت في السنة دي كلها، إنك كنتي فيها يا يارا.</div>
-<button onclick="go('s3')">كملي</button>
-</section>
+    <!-- أيقونة المفضلة (القلب) على اليسار -->
+    <button class="icon-btn fav-header-btn" id="favDrawerBtn" aria-label="المفضلة">
+      <i class="fa-regular fa-heart" id="headerHeartIcon"></i>
+      <span class="fav-badge" id="favCount">0</span>
+    </button>
+  </header>
 
-<section id="s3" class="hidden">
-<h2>3 حاجات عمري ما هنساهم ✨</h2>
-<div class="card"><b>أول مرة شوفتك</b><br>من يومها وانتي مش زي أي حد، وحسيت إن في حاجة اتغيرت جوايا.</div>
-<div class="card"><b>أول بوكيه ورد خدتيه مني</b><br>كنت متوتر وخايف ميعجبكيش، بس فرحتك بيه كانت أحلى من الورد نفسه.</div>
-<div class="card"><b>لما قابلتك في عزبتكم</b><br>اليوم ده فضل في دماغي، عشان شوفتك على طبيعتك وحبيتك أكتر.</div>
-<button onclick="go('s4')">وفي حاجة ليكي على طول</button>
-</section>
+  <!-- طبقة التعتيم عند فتح القوائم الجانبية -->
+  <div class="overlay" id="overlay"></div>
 
-<section id="s4" class="hidden">
-<h2>افتحي لما تحتاجيني 🤍</h2>
-<p>الصفحة دي مش لراس السنة بس، ارجعيلها في أي وقت.</p><br>
-<div class="grid">
-<button onclick="openLetter(0)">افتحي لما تزعلي مني</button>
-<button onclick="openLetter(1)">افتحي لما تبقي تعبانة</button>
-<button onclick="openLetter(2)">افتحي لما تحسي إنك مش فارقة معايا</button>
-<button onclick="openLetter(3)">افتحي لما أوحشك</button>
-</div>
-<div id="letter" class="hidden"></div>
-<button onclick="go('s5')">آخر حاجة</button>
-</section>
+  <!-- القائمة الجانبية للأقسام (Drawer) -->
+  <aside class="side-drawer right-drawer" id="categoryDrawer">
+    <div class="drawer-header">
+      <h3>أقسام المتجر</h3>
+      <button class="close-btn" id="closeCategoryDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="category-list" id="categoryList">
+      <li class="active" data-cat="all">
+        <span><i class="fa-solid fa-border-all"></i> الكل</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="هودي">
+        <span><i class="fa-solid fa-shirt"></i> هودي</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="جاكيت">
+        <span><i class="fa-solid fa-vest"></i> جاكيت</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="بناطيل">
+        <span><i class="fa-solid fa-socks"></i> بناطيل</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+      <li data-cat="تريكو">
+        <span><i class="fa-solid fa-mitten"></i> تريكو</span>
+        <i class="fa-solid fa-chevron-left arrow"></i>
+      </li>
+    </ul>
+  </aside>
 
-<section id="s5" class="hidden">
-<div class="moon">✨</div>
-<h1>وعدي ليكي في 2027</h1>
-<p>مش بوعدك منزعلش يا نور عيني،<br>بوعدك لما نزعل منسبش بعض ساكتين.<br><br>كل سنة وانتي معايا يا يويو،<br>وكل سنة وانتي لوزة قلبي 🤍</p>
-<button onclick="hearts()">دوسي هنا</button>
-<p id="final"></p>
-</section>
+  <!-- القائمة الجانبية للمفضلة -->
+  <aside class="side-drawer left-drawer" id="favDrawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-heart" style="color: #e63946;"></i> المفضلة</h3>
+      <button class="close-btn" id="closeFavDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="fav-items-container" id="favItemsContainer">
+      <!-- يتم تعبئتها بواسطة JavaScript -->
+    </div>
+  </aside>
 
-<script src="script.js"></script>
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+    <!-- شريط فلترة سريع -->
+    <div class="quick-pills" id="quickPills">
+      <button class="pill active" data-cat="all">All</button>
+      <button class="pill" data-cat="Hoodies">Hoodies</button>
+      <button class="pill" data-cat="Jackets">Jackets</button>
+      <button class="pill" data-cat="Pants">Pants</button>
+      <button class="pill" data-cat="Knitwear">Knitwear</button>
+    </div>
+
+    <div class="section-title-bar">
+      <h2 id="currentCategoryTitle">جميع المنتجات</h2>
+      <span id="itemsCounter">8 قطع</span>
+    </div>
+
+    <!-- شبكة المنتجات (2 في كل صف) -->
+    <section class="products-grid" id="productsGrid">
+      <!-- يتم توليد الكروت بواسطة JavaScript -->
+    </section>
+    <!-- قسم حقوق النشر (Footer) -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <p class="copyright-text">
+        جميع الحقوق محفوظة &copy; <span id="currentYear">2026</span> <strong>متجر تركي</strong>
+      </p>
+      <p class="dev-credit">تصميم وتطوير بواسطة <strong>Ahmed Nagi</strong></p>
+    </div>
+  </footer>
+  </main>
+
+  <!-- نافذة منبثقة لتفاصيل المنتج عند الضغط عليه -->
+  <div class="product-modal" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+    <div id="modalSizes" class="sizes-container"></div>
+  </div>
+
+  <!-- زر الواتساب العائم في أسفل الشاشة -->
+  <a href="#" id="floatingWhatsappBtn" target="_blank" class="floating-whatsapp" aria-label="تواصل معنا عبر واتساب">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="wa-tooltip">تواصل معنا</span>
+  </a>
+
+  <!-- ربط ملف الجافاسكريبت الخارجي -->
+  <script src="script.js"></script>
 </body>
 </html>
