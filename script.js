@@ -2,7 +2,7 @@
 // 1. إعدادات المتجر والحالة العامة
 // ==========================================
 const STORE_NAME = "متجر تركي";
-const STORE_WHATSAPP_NUMBER = "0201028395902"; // غيّر الرقم لرقم الأونر بالصيغة الدولية بدون +
+const STORE_WHATSAPP_NUMBER = "201028395902"; // غيّر الرقم لرقم الأونر بالصيغة الدولية بدون +
 
 let activeCategory = "all";
 const slideIndexes = {};
