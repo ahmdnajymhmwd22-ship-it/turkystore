@@ -15,60 +15,50 @@
 </head>
 <body>
 
-  <!-- الخلفية المتحركة -->
-  <div class="animated-bg">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-
   <!-- الهيدر العلوي الثابت -->
   <header class="main-header">
-    <!-- زر المنيو (3 شرط) على اليمين -->
     <button class="icon-btn" id="menuBtn" aria-label="القائمة">
       <i class="fa-solid fa-bars"></i>
     </button>
 
-    <!-- اسم المحل باللون الأسود -->
     <a href="#" class="brand-logo" onclick="filterCategory('all'); return false;">
-     Turky
+      TURKY
     </a>
 
-    <!-- أيقونة المفضلة (القلب) على اليسار -->
     <button class="icon-btn fav-header-btn" id="favDrawerBtn" aria-label="المفضلة">
       <i class="fa-regular fa-heart" id="headerHeartIcon"></i>
       <span class="fav-badge" id="favCount">0</span>
     </button>
   </header>
 
-  <!-- طبقة التعتيم عند فتح القوائم الجانبية -->
+  <!-- طبقة التعتيم -->
   <div class="overlay" id="overlay"></div>
 
-  <!-- القائمة الجانبية للأقسام (Drawer) -->
+  <!-- القائمة الجانبية للأقسام -->
   <aside class="side-drawer right-drawer" id="categoryDrawer">
     <div class="drawer-header">
-      <h3>أقسام المتجر</h3>
+      <h3>Store Categories</h3>
       <button class="close-btn" id="closeCategoryDrawer"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <ul class="category-list" id="categoryList">
       <li class="active" data-cat="all">
-        <span><i class="fa-solid fa-border-all"></i> الكل</span>
+        <span><i class="fa-solid fa-border-all"></i> All</span>
         <i class="fa-solid fa-chevron-left arrow"></i>
       </li>
-      <li data-cat="هودي">
-        <span><i class="fa-solid fa-shirt"></i> هودي</span>
+      <li data-cat="Hoodies">
+        <span><i class="fa-solid fa-shirt"></i> Hoodies</span>
         <i class="fa-solid fa-chevron-left arrow"></i>
       </li>
-      <li data-cat="جاكيت">
-        <span><i class="fa-solid fa-vest"></i> جاكيت</span>
+      <li data-cat="Jackets">
+        <span><i class="fa-solid fa-vest"></i> Jackets</span>
         <i class="fa-solid fa-chevron-left arrow"></i>
       </li>
-      <li data-cat="بناطيل">
-        <span><i class="fa-solid fa-socks"></i> بناطيل</span>
+      <li data-cat="Pants">
+        <span><i class="fa-solid fa-socks"></i> Pants</span>
         <i class="fa-solid fa-chevron-left arrow"></i>
       </li>
-      <li data-cat="تريكو">
-        <span><i class="fa-solid fa-mitten"></i> تريكو</span>
+      <li data-cat="Knitwear">
+        <span><i class="fa-solid fa-mitten"></i> Knitwear</span>
         <i class="fa-solid fa-chevron-left arrow"></i>
       </li>
     </ul>
@@ -77,16 +67,44 @@
   <!-- القائمة الجانبية للمفضلة -->
   <aside class="side-drawer left-drawer" id="favDrawer">
     <div class="drawer-header">
-      <h3><i class="fa-solid fa-heart" style="color: #e63946;"></i> المفضلة</h3>
+      <h3><i class="fa-solid fa-heart" style="color: #dc2626;"></i> المفضلة</h3>
       <button class="close-btn" id="closeFavDrawer"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <div class="fav-items-container" id="favItemsContainer">
-      <!-- يتم تعبئتها بواسطة JavaScript -->
-    </div>
+    <div class="fav-items-container" id="favItemsContainer"></div>
   </aside>
 
+  <!-- البانر الرئيسي (Hero Banner) -->
+  <section class="hero-banner">
+    <img
+      src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=85"
+      alt="Turky Store Collection"
+      class="hero-img"
+    />
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <span class="hero-tag">NEW DROP 2026</span>
+        <h1 class="hero-title">WINTER COLLECTION</h1>
+        <a href="#productsSection" class="hero-btn">SHOP NOW</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- شريط التنبيه المتحرك (Marquee) -->
+  <div class="marquee-bar" dir="ltr">
+    <div class="marquee-track">
+      <span>LIMITED STOCK — GET YOURS BEFORE THEY SELL OUT!</span>
+      <span>•</span>
+      <span>LIMITED STOCK — GET YOURS BEFORE THEY SELL OUT!</span>
+      <span>•</span>
+      <span>LIMITED STOCK — GET YOURS BEFORE THEY SELL OUT!</span>
+      <span>•</span>
+      <span>LIMITED STOCK — GET YOURS BEFORE THEY SELL OUT!</span>
+      <span>•</span>
+    </div>
+  </div>
+
   <!-- المحتوى الرئيسي -->
-  <main class="container">
+  <main class="container" id="productsSection">
     <!-- شريط فلترة سريع -->
     <div class="quick-pills" id="quickPills">
       <button class="pill active" data-cat="all">All</button>
@@ -97,15 +115,15 @@
     </div>
 
     <div class="section-title-bar">
-      <h2 id="currentCategoryTitle">جميع المنتجات</h2>
-      <span id="itemsCounter">8 قطع</span>
+      <h2 id="currentCategoryTitle">Best Seller</h2>
+      <span id="itemsCounter">8 pieces</span>
     </div>
 
     <!-- شبكة المنتجات (2 في كل صف) -->
-    <section class="products-grid" id="productsGrid">
-      <!-- يتم توليد الكروت بواسطة JavaScript -->
-    </section>
-    <!-- قسم حقوق النشر (Footer) -->
+    <section class="products-grid" id="productsGrid"></section>
+  </main>
+
+  <!-- الفوتر -->
   <footer class="main-footer">
     <div class="footer-content">
       <p class="copyright-text">
@@ -114,24 +132,22 @@
       <p class="dev-credit">تصميم وتطوير بواسطة <strong>Ahmed Nagi</strong></p>
     </div>
   </footer>
-  </main>
 
-  <!-- نافذة منبثقة لتفاصيل المنتج عند الضغط عليه -->
+  <!-- نافذة تفاصيل المنتج -->
   <div class="product-modal" id="productModal">
     <div class="modal-content">
       <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
       <div class="modal-body" id="modalBody"></div>
+      <div id="modalSizes" class="sizes-container"></div>
     </div>
-    <div id="modalSizes" class="sizes-container"></div>
   </div>
 
-  <!-- زر الواتساب العائم في أسفل الشاشة -->
+  <!-- زر الواتساب العائم -->
   <a href="#" id="floatingWhatsappBtn" target="_blank" class="floating-whatsapp" aria-label="تواصل معنا عبر واتساب">
     <i class="fa-brands fa-whatsapp"></i>
     <span class="wa-tooltip">تواصل معنا</span>
   </a>
 
-  <!-- ربط ملف الجافاسكريبت الخارجي -->
   <script src="script.js"></script>
 </body>
 </html>
