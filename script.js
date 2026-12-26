@@ -1,8 +1,8 @@
 // ==========================================
 // 1. إعدادات المتجر والحالة العامة
 // ==========================================
-const STORE_NAME = "متجر تركي";
-const STORE_WHATSAPP_NUMBER = "201028395902"; // غيّر الرقم لرقم الأونر بالصيغة الدولية بدون +
+const STORE_NAME = "Turky Store";
+const STORE_WHATSAPP_NUMBER = "201028395902"; // Change the number to the owner's number in international format without +
 
 let activeCategory = "all";
 const slideIndexes = {};
